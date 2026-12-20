@@ -19,6 +19,7 @@ const defaults = {
   contactTitle: 'Your home. Your vision.',
   footerDescription: 'Thoughtful interiors, made around the way you live.',
   heroBannerImage: '',
+  heroBannerImages: [],
   heroBannerEnabled: true,
   testimonialQuote: '',
   testimonialName: '',
