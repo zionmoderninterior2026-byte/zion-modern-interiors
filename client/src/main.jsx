@@ -6,4 +6,5 @@ import './brand-overrides.css';
 import './audit-enhancements.css';
 import './loading.css';
 import './customer-polish.css';
+import './theme-system.css';
 createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
