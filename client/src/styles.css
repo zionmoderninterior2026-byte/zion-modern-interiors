@@ -213,3 +213,24 @@ body.dark-mode .mobile-nav-item.active{background:#123c68;color:#8ce7ff}
 .product-detail-actions .primary-btn svg,
 .product-detail-actions .brochure-single svg{color:#06264b!important;}
 @media(max-width:650px){.product-detail-actions .primary-btn,.product-detail-actions .secondary-btn.brochure-single{min-height:50px;font-size:13px;padding:14px 16px}}
+
+/* Founder profile — About page */
+.founder-about{display:grid;grid-template-columns:minmax(300px,.82fr) minmax(0,1.08fr);gap:clamp(38px,4vw,64px);align-items:stretch;background:#f7f4ee;padding:clamp(38px,5vw,76px) max(4.5%,calc((100% - 1450px)/2));}
+.founder-about-photo{min-height:620px;overflow:hidden;border-radius:14px;background:#e9e5dc;}
+.founder-about-photo img{display:block;width:100%;height:100%;min-height:620px;object-fit:cover;object-position:center 35%;}
+.founder-about-copy{align-self:center;padding:22px 0;color:#20211f;}
+.founder-about-eyebrow{display:flex;align-items:center;gap:16px;margin-bottom:28px;color:#34533d;font-size:15px;font-weight:800;letter-spacing:.08em;}
+.founder-about-eyebrow i{display:block;width:58px;height:1px;background:#9aa99b;}
+.founder-about-copy h1{font:700 clamp(34px,3.5vw,54px)/1.12 Manrope,sans-serif;letter-spacing:-.045em;margin:0;color:#20211f;}
+.founder-about-copy h2{font:700 clamp(34px,3.5vw,52px)/1.12 Manrope,sans-serif;letter-spacing:-.035em;color:#34533d;margin:6px 0 22px;}
+.founder-about-intro{font-size:clamp(16px,1.35vw,20px);line-height:1.8;color:#252722;margin:0 0 26px;max-width:760px;}
+.founder-about-values{border-top:1px solid #bfc5bb;}
+.founder-about-values article{display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;padding:22px 0;border-bottom:1px solid #e1ded6;}
+.founder-about-values article>svg{width:52px;height:52px;stroke:#34533d;stroke-width:1.45;margin-top:2px;}
+.founder-about-values h3{font:700 21px/1.3 Manrope,sans-serif;margin:0 0 5px;color:#222;}
+.founder-about-values p{font-size:17px;line-height:1.65;margin:0;color:#30312d;max-width:680px;}
+.founder-about-quote{margin:22px 0 0;padding:0;border:0;}
+.founder-about-quote p{font:italic 22px/1.55 Georgia,serif;color:#34533d;margin:0 0 12px;}
+.founder-about-quote cite{font-style:normal;font-size:16px;color:#20211f;}
+@media(max-width:900px){.founder-about{grid-template-columns:minmax(240px,.8fr) minmax(0,1fr);gap:30px;padding:42px 5%;}.founder-about-photo,.founder-about-photo img{min-height:540px;}.founder-about-values article{grid-template-columns:48px 1fr;gap:16px;padding:18px 0;}.founder-about-values article>svg{width:42px;height:42px;}.founder-about-values p{font-size:15px;}}
+@media(max-width:640px){.founder-about{grid-template-columns:1fr;gap:28px;padding:28px 5% 42px;}.founder-about-photo{min-height:0;height:460px;max-height:68vh;}.founder-about-photo img{min-height:0;height:100%;object-position:center 30%;}.founder-about-copy{padding:0;}.founder-about-eyebrow{font-size:12px;margin-bottom:16px;}.founder-about-copy h1{font-size:34px;}.founder-about-copy h2{font-size:36px;margin-bottom:14px;}.founder-about-intro{font-size:15px;line-height:1.7;margin-bottom:20px;}.founder-about-values article{grid-template-columns:42px 1fr;gap:14px;padding:17px 0;}.founder-about-values article>svg{width:38px;height:38px;}.founder-about-values h3{font-size:17px;}.founder-about-values p{font-size:14px;line-height:1.6;}.founder-about-quote{margin-top:18px;}.founder-about-quote p{font-size:19px;}.founder-about-quote cite{font-size:14px;}}
