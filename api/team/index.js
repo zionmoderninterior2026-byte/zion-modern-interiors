@@ -3,8 +3,9 @@ import { dbRequest, json, adminAuthorized, handleError } from '../_lib/supabase.
 export default async function handler(req, res) {
   try {
     if (req.method === 'GET') {
+      if (req.query?.admin === '1' && !(await adminAuthorized(req))) return json(res, 401, { message: 'Admin authentication required.' });
       const rows = await dbRequest('team_members', { query: 'select=*&order=sort_order.asc,created_at.asc' });
-      return json(res, 200, (rows || []).filter(row => row.is_visible).map(row => ({ ...row, _id: row.id })));
+      return json(res, 200, (rows || []).filter(row => req.query?.admin === '1' || row.is_visible).map(row => ({ ...row, _id: row.id })));
     }
     if (req.method === 'POST') {
       if (!(await adminAuthorized(req))) return json(res, 401, { message: 'Admin authentication required.' });

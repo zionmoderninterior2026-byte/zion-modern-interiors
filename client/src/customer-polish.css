@@ -1,0 +1,30 @@
+/* ZION finishing pass: clear wordmark in dark mode, square gallery media, calm card geometry */
+body.dark-mode .site-header{background:linear-gradient(110deg,#041b40,#073d70 68%,#075b86)!important;color:#fff!important}
+body.dark-mode .site-header .brand img,body.dark-mode .admin-side .brand img,body.dark-mode .admin-login img{filter:brightness(0) invert(1)!important}
+body.dark-mode .site-header .nav a,body.dark-mode .site-header .header-actions .icon-action{color:#fff!important}
+body.dark-mode .topbar{background:#031633!important;color:#fff!important}
+body.dark-mode .topbar span{color:#fff!important}
+body.dark-mode .footer{background:#031633!important;color:#fff!important}
+body.dark-mode .footer :is(p,span,a,b,small){color:#fff!important}
+.gallery-card{border-radius:10px!important}
+.gallery-media,.gallery-media img,.gallery-no-image{border-radius:0!important}
+.gallery-media{height:270px!important;aspect-ratio:4/3}
+.gallery-card-copy{border-radius:0!important}
+.gallery-lightbox-content,.gallery-lightbox-content img,.gallery-lightbox-content video{border-radius:8px!important}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.team-card{background:#fff;border:1px solid #dce8f3;box-shadow:0 12px 32px #0826530d;overflow:hidden;border-radius:12px}
+.team-photo{aspect-ratio:4/3;background:#e8f2fa;overflow:hidden}
+.team-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.team-placeholder{height:100%;display:grid;place-items:center;font:800 64px Manrope;color:#fff;background:linear-gradient(135deg,#08265c,#0b83ba)}
+.team-copy{padding:22px}
+.team-copy span{font-size:10px;letter-spacing:.15em;font-weight:900;color:#087bb5;text-transform:uppercase}
+.team-copy h3{font-size:21px;color:#082653;margin:9px 0}
+.team-copy p,.team-empty p,.about-story>p{font-size:14px;line-height:1.85;color:#62748e}
+.team-empty{padding:38px;border:1px dashed #a9cbe2;text-align:center;border-radius:10px}
+.about-story{display:grid;grid-template-columns:1fr 1fr;gap:10%;align-items:center}
+.website-manager>section>p{font-size:13px;color:#64748b;line-height:1.7}
+.admin-success{padding:12px;background:#e8f8ee;color:#146c39;font-size:13px}
+.website-manager .admin-product-form{border-radius:12px}
+.website-manager .admin-row button{padding:8px 10px;border-radius:8px}
+@media(max-width:850px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.team-grid,.about-story{grid-template-columns:1fr}.team-photo{aspect-ratio:5/4}}
