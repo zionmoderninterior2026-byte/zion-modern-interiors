@@ -1,4 +1,37 @@
 import React,{useEffect,useState} from 'react';
+import {Users,Award,Handshake} from 'lucide-react';
 const API=import.meta.env.VITE_API_URL||'/api';
-const fallback={aboutPageEyebrow:'MEET ZION',aboutPageTitle:'People behind the spaces.',aboutPageDescription:'Meet the people who bring thoughtful design, careful planning and quality execution to every project.',aboutDescription:'ZION Modern Interiors brings design thinking and practical planning together for homes and businesses.'};
-export default function AboutPage(){const[content,setContent]=useState(fallback),[team,setTeam]=useState([]);useEffect(()=>{Promise.all([fetch(API+'/site-content').then(r=>r.ok?r.json():fallback),fetch(API+'/team').then(r=>r.ok?r.json():[])]).then(([c,t])=>{setContent({...fallback,...c});setTeam(Array.isArray(t)?t:[])}).catch(()=>{})},[]);return <><section className="page-hero about-hero"><span className="eyebrow">{content.aboutPageEyebrow}</span><h1>{content.aboutPageTitle}</h1><p>{content.aboutPageDescription}</p></section><section className="section about-story"><div><span className="eyebrow">OUR STORY</span><h2>Thoughtful spaces.<br/><em>People-first design.</em></h2></div><p>{content.aboutDescription}</p></section><section className="section team-section"><div className="section-heading"><div><span className="eyebrow">THE PEOPLE OF ZION</span><h2>Meet our <em>team.</em></h2><p>The people behind the ideas, details and finished spaces.</p></div></div>{team.length?<div className="team-grid">{team.map((person)=><article className="team-card" key={person.id||person._id}><div className="team-photo">{person.image?<img src={person.image} alt={person.name}/>:<div className="team-placeholder">{person.name?.slice(0,1)||'Z'}</div>}</div><div className="team-copy"><span>{person.role||'ZION TEAM'}</span><h3>{person.name}</h3><p>{person.bio}</p></div></article>)}</div>:<div className="team-empty"><h3>Our team introduction is coming soon.</h3><p>Team profiles will appear here once added from the website admin panel.</p></div>}</section></>}
+const founderDefaults={
+ founderEyebrow:'FOUNDER',
+ founderHeading:'Meet Our Founder',
+ founderName:'R. Prabhu',
+ founderDescription:'With a passion for design and a commitment to quality, R. Prabhu founded ZION Modern Interiors with a vision to transform spaces into beautiful, functional, and lasting experiences.',
+ founderLeadershipTitle:'Visionary Leadership',
+ founderLeadershipDescription:'Leading ZION with a clear vision to deliver innovative interior solutions that blend style with functionality.',
+ founderQualityTitle:'Quality First',
+ founderQualityDescription:'Committed to using premium materials and the highest standards in every project we deliver.',
+ founderCommitmentTitle:'Customer Commitment',
+ founderCommitmentDescription:'Building strong relationships and ensuring complete customer satisfaction is at the heart of what we do.',
+ founderQuote:'Our goal is to make every space a reflection of your personality and a place where memories are made.',
+ founderImage:'https://koeggbxvxtguuwantgxd.supabase.co/storage/v1/object/public/zion-media/ecf0e596-2e51-49c6-86a4-36c0163fb784/team-2f738d75-fd3c-4f12-ac87-6d9307842752-portrait_under_100kb.png'
+};
+export default function AboutPage(){
+ const[content,setContent]=useState(founderDefaults);
+ useEffect(()=>{fetch(API+'/site-content').then(r=>r.ok?r.json():{}).then(data=>setContent(v=>({...v,...data}))).catch(()=>{})},[]);
+ const items=[
+  {Icon:Users,title:content.founderLeadershipTitle,description:content.founderLeadershipDescription},
+  {Icon:Award,title:content.founderQualityTitle,description:content.founderQualityDescription},
+  {Icon:Handshake,title:content.founderCommitmentTitle,description:content.founderCommitmentDescription}
+ ];
+ return <main className="founder-about section">
+  <div className="founder-about-photo"><img src={content.founderImage||founderDefaults.founderImage} alt={content.founderName||'R. Prabhu, Founder of ZION Modern Interiors'} loading="lazy"/></div>
+  <div className="founder-about-copy">
+   <div className="founder-about-eyebrow"><span>{content.founderEyebrow}</span><i/></div>
+   <h1>{content.founderHeading}</h1>
+   <h2>{content.founderName}</h2>
+   <p className="founder-about-intro">{content.founderDescription}</p>
+   <div className="founder-about-values">{items.map(({Icon,title,description})=><article key={title}><Icon aria-hidden="true"/><div><h3>{title}</h3><p>{description}</p></div></article>)}</div>
+   <blockquote className="founder-about-quote"><p>“ {content.founderQuote} ”</p><cite>— {content.founderName}, Founder</cite></blockquote>
+  </div>
+ </main>
+}
