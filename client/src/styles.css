@@ -86,29 +86,28 @@ body.dark-mode .mobile-nav-item.active{background:#123c68;color:#8ce7ff}
 @media print{.floating-whatsapp{display:none!important}}
 
 
-/* Scroll-linked floating actions: absolute in document, repositioned by scroll handler */
+/* Two fixed floating actions on desktop and mobile */
 .floating-actions{
-  position:absolute!important;
-  top:0;
+  position:fixed!important;
   right:16px!important;
+  bottom:calc(16px + env(safe-area-inset-bottom, 0px))!important;
+  top:auto!important;left:auto!important;
   display:flex!important;
   flex-direction:column!important;
   align-items:flex-end!important;
   gap:12px!important;
-  z-index:9999!important;
+  z-index:99999!important;
   width:max-content;
   pointer-events:none;
-  transform:translateY(0);
-  will-change:top;
-  transition:top .12s ease-out;
+  isolation:isolate;
 }
 .floating-actions .floating-action-button{
   position:relative!important;
   inset:auto!important;
-  z-index:auto!important;
   flex:none;
   pointer-events:auto;
   margin:0!important;
+  transform:none;
 }
 .floating-actions .floating-theme{
   width:46px;height:46px;min-width:46px;min-height:46px;
@@ -128,13 +127,13 @@ body.dark-mode .mobile-nav-item.active{background:#123c68;color:#8ce7ff}
   animation:zion-whatsapp-pulse 2.8s ease-out infinite;
 }
 .floating-actions .floating-whatsapp::before{content:none!important;display:none!important}
-.floating-actions .floating-whatsapp:hover{transform:translateY(-2px)}
+.floating-actions .floating-whatsapp:hover{filter:brightness(.97)}
 @keyframes zion-whatsapp-pulse{
   0%,100%{box-shadow:0 8px 24px rgba(7,35,25,.25),0 0 0 0 rgba(37,211,102,.30)}
   50%{box-shadow:0 8px 24px rgba(7,35,25,.25),0 0 0 8px rgba(37,211,102,0)}
 }
 @media(max-width:650px){
-  .floating-actions{right:12px!important;gap:10px!important}
+  .floating-actions{right:12px!important;bottom:calc(88px + env(safe-area-inset-bottom, 0px))!important;gap:10px!important}
   .floating-actions .floating-theme,
   .floating-actions .floating-whatsapp{
     width:48px;height:48px;min-width:48px;min-height:48px;
@@ -142,8 +141,5 @@ body.dark-mode .mobile-nav-item.active{background:#123c68;color:#8ce7ff}
   }
   .floating-actions .floating-whatsapp span{display:none!important}
 }
-@media(prefers-reduced-motion:reduce){
-  .floating-actions{transition:none}
-  .floating-actions .floating-whatsapp{animation:none}
-}
+@media(prefers-reduced-motion:reduce){.floating-actions .floating-whatsapp{animation:none}}
 @media print{.floating-actions{display:none!important}}
