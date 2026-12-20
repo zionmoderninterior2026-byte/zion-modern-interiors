@@ -169,3 +169,6 @@ body:not(.dark-mode) .business-card-copy .eyebrow{color:#7be7ff!important}
 body.dark-mode .hero-banner-admin-preview{background:#102544;border-color:#3b6488}body.dark-mode .hero-banner-admin-preview span,body.dark-mode .admin-hint{color:#c5d9f4}
 @media(max-width:800px){.faq-layout{grid-template-columns:1fr;gap:24px}.faq-visuals{grid-template-columns:repeat(2,minmax(0,1fr))}.faq-visuals img{height:170px}}
 @media(max-width:520px){.faq-visuals{grid-template-columns:1fr}.faq-visuals img{height:205px}.faq-list details{padding:0 16px}.faq-list summary{min-height:58px;padding:15px 0}.testimonial-featured{padding:22px!important}}
+
+body:not(.dark-mode) .site-header .nav-button{background:linear-gradient(115deg,#09a9d2,#087fbe)!important;color:#fff!important;border:1px solid #43c9eb!important;box-shadow:0 6px 18px rgba(0,85,150,.2)!important}
+body:not(.dark-mode) .site-header .nav-button :is(svg,span){color:#fff!important}
