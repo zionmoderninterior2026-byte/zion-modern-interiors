@@ -25,3 +25,39 @@ body.dark-mode .hero-banner-admin-item{background:#102544;border-color:#355a7e}
 body.dark-mode .hero-banner-admin-actions button{background:#173453;color:#eaf5ff;border-color:#466b8c}
 @media(max-width:600px){.hero-slide-dots{bottom:58px}.hero-banner-admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.hero-slides .hero-banner-image{transition:none}}
+
+/* Responsive navigation: desktop Home link + fixed swipeable mobile dock */
+.desktop-home-link{display:inline-flex;align-items:center;gap:6px}
+.mobile-bottom-nav{display:none}
+@media(max-width:650px){
+  .site-header{height:70px;padding:0 5%;position:sticky;top:0}
+  .site-header .brand img{width:174px}
+  .site-header .nav{display:none!important}
+  .site-header .menu-btn{display:none!important}
+  .site-header .header-actions{margin-left:auto;gap:8px}
+  .site-header .header-actions .icon-action{width:36px;height:36px}
+  .mobile-bottom-nav{
+    display:flex;position:fixed;z-index:1000;left:0;right:0;bottom:0;
+    height:calc(68px + env(safe-area-inset-bottom));padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    gap:5px;align-items:stretch;overflow-x:auto;overflow-y:hidden;
+    background:rgba(255,255,255,.97);border-top:1px solid #d8e4ef;
+    box-shadow:0 -6px 24px rgba(5,30,65,.13);
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    scrollbar-width:none;backdrop-filter:blur(16px)
+  }
+  .mobile-bottom-nav::-webkit-scrollbar{display:none}
+  .mobile-nav-item{
+    flex:0 0 76px;min-width:76px;display:flex;flex-direction:column;
+    justify-content:center;align-items:center;gap:4px;border-radius:13px;
+    color:#52677f;text-decoration:none;font-size:10px;font-weight:700;
+    line-height:1.1;white-space:nowrap;transition:background .2s,color .2s
+  }
+  .mobile-nav-item svg{flex:none}
+  .mobile-nav-item.active{background:#e8f1fb;color:#075db2}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .footer{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+}
+body.dark-mode .mobile-bottom-nav{background:rgba(4,23,49,.97);border-top-color:#234768;box-shadow:0 -6px 24px rgba(0,0,0,.28)}
+body.dark-mode .mobile-nav-item{color:#c5d9f4}
+body.dark-mode .mobile-nav-item.active{background:#123c68;color:#8ce7ff}
+@media(min-width:651px){.mobile-bottom-nav{display:none!important}}
