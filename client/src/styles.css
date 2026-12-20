@@ -191,3 +191,25 @@ body.dark-mode .mobile-nav-item.active{background:#123c68;color:#8ce7ff}
 
 .detail-hero>.detail-gallery-slider{padding:0;align-self:stretch}
 @media(max-width:650px){.detail-hero>.detail-gallery-slider{padding:0}}
+
+/* High-contrast, brighter actions on individual product detail pages only */
+.product-detail-actions .primary-btn,
+.product-detail-actions .secondary-btn.brochure-single{
+  background:linear-gradient(110deg,#39e5f4 0%,#20c7f2 52%,#38bdf8 100%)!important;
+  color:#06264b!important;
+  border:2px solid #8af3ff!important;
+  font-weight:800!important;
+  text-shadow:none!important;
+  box-shadow:0 7px 22px rgba(0,145,205,.22)!important;
+  opacity:1!important;
+}
+.product-detail-actions .primary-btn:hover,
+.product-detail-actions .secondary-btn.brochure-single:hover{
+  background:linear-gradient(110deg,#8af3ff 0%,#4bd5ff 100%)!important;
+  color:#031c3b!important;
+  transform:translateY(-1px);
+}
+.product-detail-actions .brochure-single{cursor:pointer!important;}
+.product-detail-actions .primary-btn svg,
+.product-detail-actions .brochure-single svg{color:#06264b!important;}
+@media(max-width:650px){.product-detail-actions .primary-btn,.product-detail-actions .secondary-btn.brochure-single{min-height:50px;font-size:13px;padding:14px 16px}}
