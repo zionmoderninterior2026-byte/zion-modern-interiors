@@ -13,7 +13,7 @@ const founderDefaults={
  founderCommitmentTitle:'Customer Commitment',
  founderCommitmentDescription:'Building strong relationships and ensuring complete customer satisfaction is at the heart of what we do.',
  founderQuote:'Our goal is to make every space a reflection of your personality and a place where memories are made.',
- founderImage:'https://koeggbxvxtguuwantgxd.supabase.co/storage/v1/object/public/zion-media/ecf0e596-2e51-49c6-86a4-36c0163fb784/team-2f738d75-fd3c-4f12-ac87-6d9307842752-portrait_under_100kb.png'
+ founderImage:'https://koeggbxvxtguuwantgxd.supabase.co/storage/v1/object/public/zion-media/ecf0e596-2e51-49c6-86a4-36c0163fb784/team-6f277e7b-5cc0-4c0c-84f9-8125d88be68f-zion-founder-portrait-4x5.webp'
 };
 export default function AboutPage(){
  const[content,setContent]=useState(founderDefaults);
