@@ -4,8 +4,8 @@ const API=import.meta.env.VITE_API_URL||'/api';
 const founderDefaults={
  founderEyebrow:'FOUNDER',
  founderHeading:'Meet Our Founder',
- founderName:'R. Prabhu',
- founderDescription:'With a passion for design and a commitment to quality, R. Prabhu founded ZION Modern Interiors with a vision to transform spaces into beautiful, functional, and lasting experiences.',
+ founderName:'A. Andrews Prabhu',
+ founderDescription:'With a passion for design and a commitment to quality, A. Andrews Prabhu founded ZION Modern Interiors with a vision to transform spaces into beautiful, functional, and lasting experiences.',
  founderLeadershipTitle:'Visionary Leadership',
  founderLeadershipDescription:'Leading ZION with a clear vision to deliver innovative interior solutions that blend style with functionality.',
  founderQualityTitle:'Quality First',
@@ -24,7 +24,7 @@ export default function AboutPage(){
   {Icon:Handshake,title:content.founderCommitmentTitle,description:content.founderCommitmentDescription}
  ];
  return <main className="founder-about section">
-  <div className="founder-about-photo"><img src={content.founderImage||founderDefaults.founderImage} alt={content.founderName||'R. Prabhu, Founder of ZION Modern Interiors'} loading="lazy"/></div>
+  <div className="founder-about-photo"><img src={content.founderImage||founderDefaults.founderImage} alt={content.founderName||'A. Andrews Prabhu, Founder of ZION Modern Interiors'} loading="lazy"/></div>
   <div className="founder-about-copy">
    <div className="founder-about-eyebrow"><span>{content.founderEyebrow}</span><i/></div>
    <h1>{content.founderHeading}</h1>
