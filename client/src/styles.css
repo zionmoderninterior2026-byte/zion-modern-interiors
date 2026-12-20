@@ -61,3 +61,27 @@ body.dark-mode .mobile-bottom-nav{background:rgba(4,23,49,.97);border-top-color:
 body.dark-mode .mobile-nav-item{color:#c5d9f4}
 body.dark-mode .mobile-nav-item.active{background:#123c68;color:#8ce7ff}
 @media(min-width:651px){.mobile-bottom-nav{display:none!important}}
+
+/* Floating WhatsApp contact: stays visible while scrolling */
+.floating-whatsapp{
+  position:fixed;left:20px;bottom:22px;z-index:105;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:0 18px;border-radius:28px;
+  background:#25D366;color:#062b18!important;
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 8px 24px rgba(7,35,25,.24);
+  font-size:13px;font-weight:800;text-decoration:none;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.floating-whatsapp::before{
+  content:"";width:10px;height:10px;flex:none;border-radius:50%;
+  background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.22)
+}
+.floating-whatsapp:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(7,35,25,.3)}
+@media(max-width:650px){
+  .floating-whatsapp{
+    left:12px;bottom:calc(82px + env(safe-area-inset-bottom));
+    min-height:44px;padding:0 15px;font-size:12px;z-index:1001
+  }
+}
+@media print{.floating-whatsapp{display:none!important}}
