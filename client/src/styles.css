@@ -188,3 +188,6 @@ body.dark-mode .mobile-nav-item.active{background:#123c68;color:#8ce7ff}
 .dark-mode .product-gallery-admin-item button{background:#18375b;color:#e6efff}
 .dark-mode .brochure-single{background:#dceaf5!important;color:#153653!important;border-color:#c0d4e5!important}
 @media(max-width:650px){.detail-gallery-slider,.detail-gallery-slider>img{height:300px;min-height:300px}.detail-hero h1{font-size:clamp(29px,8vw,36px);line-height:1.12}.detail-hero>div{padding:30px 7% 36px}.detail-hero>div>p{font-size:12px;line-height:1.7;margin:12px 0 18px}.product-detail-actions{align-items:stretch}.product-detail-actions .primary-btn,.product-detail-actions .brochure-single{width:100%;justify-content:center}.detail-info h2{font-size:31px}.detail-info h3{font-size:16px}}
+
+.detail-hero>.detail-gallery-slider{padding:0;align-self:stretch}
+@media(max-width:650px){.detail-hero>.detail-gallery-slider{padding:0}}
