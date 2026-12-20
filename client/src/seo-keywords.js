@@ -39,3 +39,32 @@ export const seoKeywordGroups = {
 };
 
 export const allSeoKeywords = Object.values(seoKeywordGroups).flat();
+
+ 
+// Local search targets to work naturally into visible copy and dedicated location pages.
+// Only publish location-specific claims where the business genuinely serves those customers.
+export const localSeoKeywords = [
+  "interior design Coimbatore",
+  "modular kitchen Coimbatore",
+  "modular kitchen designers Coimbatore",
+  "wardrobe design Coimbatore",
+  "TV unit design Coimbatore",
+  "loft covering Coimbatore",
+  "pooja room design Coimbatore",
+  "bathroom doors Coimbatore",
+  "interior doors Coimbatore",
+  "home interior solutions Coimbatore",
+  "modular kitchen Tamil Nadu",
+  "wardrobe design Tamil Nadu",
+  "TV unit design Tamil Nadu",
+  "pooja room interiors Tamil Nadu",
+  "bathroom doors Tamil Nadu",
+  "interior design services Tamil Nadu",
+  "modular kitchen Puducherry",
+  "interior design Puducherry",
+  "wardrobe design Puducherry",
+  "TV unit design Puducherry",
+  "pooja room design Puducherry",
+  "bathroom doors Puducherry",
+  "home interior solutions Puducherry"
+];
