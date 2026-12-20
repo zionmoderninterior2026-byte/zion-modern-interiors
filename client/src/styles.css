@@ -143,3 +143,19 @@ body.dark-mode .mobile-nav-item.active{background:#123c68;color:#8ce7ff}
 }
 @media(prefers-reduced-motion:reduce){.floating-actions .floating-whatsapp{animation:none}}
 @media print{.floating-actions{display:none!important}}
+
+
+/* Header WhatsApp action matches search and theme icon controls */
+.header-actions .header-whatsapp{color:#25a95a!important;display:grid;place-items:center}
+.header-actions .header-whatsapp svg{width:19px;height:19px;display:block}
+.floating-actions .whatsapp-brand-icon{width:23px;height:23px;display:block;flex:none}
+@media(max-width:650px){
+  .hero{height:auto;min-height:510px;max-height:680px}
+  .hero-content{top:17%;left:7%;right:7%;max-width:520px}
+  .hero h1{font-size:clamp(34px,8.5vw,46px)!important;line-height:1.08!important;letter-spacing:-.045em!important}
+  .hero .eyebrow{font-size:9px;margin-bottom:13px;letter-spacing:.16em}
+  .hero-content>p{font-size:13px;line-height:1.65;margin:16px 0 20px;max-width:370px}
+  .hero-content .primary-btn{padding:12px 16px;font-size:11px;gap:12px}
+  .header-actions{gap:5px}
+  .header-actions .icon-action{width:36px;height:36px;min-width:36px;min-height:36px}
+}
