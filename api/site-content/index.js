@@ -17,7 +17,12 @@ const defaults = {
   galleryTitle: 'Spaces made personal.',
   productsTitle: 'Explore our products.',
   contactTitle: 'Your home. Your vision.',
-  footerDescription: 'Thoughtful interiors, made around the way you live.'
+  footerDescription: 'Thoughtful interiors, made around the way you live.',
+  heroBannerImage: '',
+  heroBannerEnabled: true,
+  testimonialQuote: '',
+  testimonialName: '',
+  testimonialProject: ''
 };
 
 export default async function handler(req, res) {
