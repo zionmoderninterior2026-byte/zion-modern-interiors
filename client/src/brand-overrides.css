@@ -465,3 +465,40 @@ body.dark-mode .gallery-card,body.dark-mode .gallery-empty,body.dark-mode .galle
  .christmas-hero-note{left:22px;right:22px;bottom:17px;font-size:7px;letter-spacing:.1em;gap:12px}
 }
 @media(prefers-reduced-motion:no-preference){.christmas-hero-photo{animation:christmas-photo-drift 24s ease-in-out infinite alternate}@keyframes christmas-photo-drift{from{transform:scale(1.01)}to{transform:scale(1.07)}}}
+
+
+/* Fine-tuned Christmas hat: centered over the house mark, not the wordmark. */
+.site-header .brand,.footer .brand,.admin-side .brand{position:relative!important;overflow:visible!important}
+.christmas-hat{position:absolute!important;z-index:4!important;left:-1px!important;top:-8px!important;width:25px!important;height:19px!important;transform:rotate(-12deg)!important;transform-origin:bottom left!important;pointer-events:none!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))!important}
+.christmas-hat svg{display:block;width:100%;height:100%}
+@media(max-width:650px){
+ .site-header .christmas-hat,.footer .christmas-hat,.admin-side .christmas-hat{left:-1px!important;top:-7px!important;width:22px!important;height:17px!important}
+}
+
+/* Gentle site-wide snowfall. Fixed, transparent and click-through on every route. */
+body::before,body::after{
+ content:"";position:fixed;inset:-110vh 0 0;z-index:99999;pointer-events:none;
+ display:block;background-repeat:repeat;
+}
+body::before{
+ opacity:.28;
+ background-image:
+  radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.7px),
+  radial-gradient(circle,rgba(255,255,255,.75) 0 1.2px,transparent 1.9px);
+ background-size:137px 151px,211px 193px;
+ background-position:12px 8px,74px 62px;
+ animation:zion-gentle-snow 27s linear infinite;
+}
+body::after{
+ opacity:.17;
+ background-image:
+  radial-gradient(circle,rgba(255,255,255,.95) 0 .8px,transparent 1.6px),
+  radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.8px);
+ background-size:173px 181px,263px 229px;
+ background-position:48px 31px,119px 92px;
+ animation:zion-gentle-snow 39s linear infinite;
+}
+@keyframes zion-gentle-snow{from{transform:translate3d(0,0,0)}to{transform:translate3d(12px,110vh,0)}}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after{animation:none!important;opacity:.12}
+}
