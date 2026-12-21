@@ -21,6 +21,7 @@ const defaults = {
   heroBannerImage: '',
   heroBannerImages: [],
   heroBannerEnabled: true,
+  galleryAtlasUrl: '',
   testimonialQuote: '',
   testimonialName: '',
   testimonialProject: ''

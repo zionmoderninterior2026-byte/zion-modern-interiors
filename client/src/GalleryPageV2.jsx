@@ -1,0 +1,66 @@
+import React,{useEffect,useMemo,useState} from 'react';
+import {Link,useNavigate,useParams} from 'react-router-dom';
+import {ArrowLeft,ArrowRight,ArrowUpRight,Download,Images,Layers3,Maximize2} from 'lucide-react';
+import {loadGalleryItems} from './gallery-data.js';
+const API=import.meta.env.VITE_API_URL||'/api';
+const descriptions={
+  'Modular Kitchens':'Explore L-shaped kitchen layouts, modular cabinets, pull-out baskets, loft storage, worktops and coordinated finishes.',
+  'Wardrobes & Loft Storage':'Browse full-height wardrobes, mirror panels, overhead loft cabinets and bedroom storage solutions.',
+  'TV Units & Entertainment Walls':'Explore TV feature walls, floating consoles, display shelves, fluted panels and integrated storage.',
+  'Room Partitions & Archways':'See decorative partitions, slatted dividers and archway features that define spaces while preserving openness.',
+  'Washbasin, Utility & Crockery Units':'Discover compact washbasin cabinets, utility storage, balcony cabinets and crockery showcases.',
+  'Wall Cabinets & Compact Storage':'Browse wall-mounted cabinets and compact storage ideas for kitchens and utility spaces.',
+  'Material & UPVC Profile Shade Cards':'Review UPVC profile colours, woodgrain shades and marble-gloss finish references.',
+  'Doors & Pooja Rooms':'Explore interior entrance details, dedicated pooja features and decorative home elements.'
+};
+const slugify=value=>String(value||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function getImagePosition(item){
+  const index=Number(String(item.id).split('-')[1])-1;
+  const col=index%10,row=Math.floor(index/10);
+  return {backgroundPosition:((col/9)*100)+'% '+((row/10)*100)+'%'};
+}
+function AtlasImage({item,atlasUrl,className='gallery-atlas-image'}){
+  if(!atlasUrl)return <div className={className+' gallery-atlas-missing'} aria-label={item.name}><Images size={28}/><span>Portfolio image ready to publish</span></div>;
+  return <div className={className} role="img" aria-label={item.name} style={{backgroundImage:'url("'+atlasUrl+'")',backgroundSize:'1000% 1100%',...getImagePosition(item)}}/>;
+}
+function downloadGalleryBrochure(list,atlasUrl,title){
+  const products=(Array.isArray(list)?list:[]).filter(Boolean);
+  if(!products.length)return;
+  const win=window.open('','_blank');
+  if(!win){window.alert('Please allow pop-ups to create the ZION portfolio brochure.');return;}
+  const logo=window.location.origin+'/zion-logo.svg';
+  const cards=products.map((item,index)=>{
+    const pos=getImagePosition(item);
+    const style='background-image:url(&quot;'+escapeHtml(atlasUrl||'')+'&quot;);background-size:1000% 1100%;background-position:'+pos.backgroundPosition+';';
+    return '<article class="project"><div class="photo" style="'+style+'"></div><div class="copy"><small>ZION PORTFOLIO · '+escapeHtml(item.id)+'</small><h2>'+escapeHtml(item.name)+'</h2><div class="category">'+escapeHtml(item.category)+'</div><p>'+escapeHtml(item.description)+'</p><div class="finish"><b>Finish:</b> '+escapeHtml(item.finish||'As shown in photograph')+'</div></div></article>';
+  }).join('');
+  const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHtml(title)+'</title><style>*{box-sizing:border-box}body{margin:0;background:#edf3f8;color:#122b48;font:14px/1.55 Arial,Helvetica,sans-serif}.toolbar{max-width:900px;margin:14px auto;display:flex;justify-content:flex-end;gap:10px}.toolbar button{border:0;border-radius:30px;padding:12px 18px;background:#0b7d50;color:#fff;font-weight:700;cursor:pointer}.sheet{max-width:900px;margin:0 auto;background:#fff;position:relative}.cover{padding:38px 44px 34px;background:linear-gradient(125deg,#102b49,#1b5274);color:#fff;position:relative;z-index:1}.logo{width:205px;max-height:72px;object-fit:contain;background:#fff;padding:8px;border-radius:8px;margin-bottom:20px}.eyebrow{font-size:10px;letter-spacing:.2em;color:#9fe3cb;font-weight:800}.cover h1{font:700 38px/1.1 Georgia,serif;margin:10px 0}.cover p{max-width:650px;color:#e0edf5;margin:10px 0}.cover .meta{margin-top:22px;font-size:11px;letter-spacing:.12em;color:#c3e9dc}.project{display:grid;grid-template-columns:42% 1fr;gap:24px;padding:28px 42px;border-bottom:1px solid #dbe5ed;break-inside:avoid;position:relative;z-index:1}.photo{aspect-ratio:4/3;border-radius:10px;background-color:#f2f5f7;background-repeat:no-repeat;overflow:hidden}.copy small{font-size:10px;color:#16815d;font-weight:800;letter-spacing:.13em}.copy h2{font-size:22px;line-height:1.2;margin:7px 0;color:#102b49}.category{font-size:11px;color:#55728b;margin-bottom:9px}.copy p{margin:0 0 10px;color:#3d5368;line-height:1.6}.finish{font-size:11px;color:#55728b}.finish b{color:#173b59}.end{padding:24px 42px;background:#eff6f8;color:#526b80;font-size:11px;position:relative;z-index:1}.end b{color:#102b49}.watermark{display:none}@page{size:A4;margin:12mm}@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar{display:none}.sheet{max-width:none;margin:0;box-shadow:none}.cover,.end{print-color-adjust:exact;-webkit-print-color-adjust:exact}.project{padding:20px 0;break-inside:avoid}.watermark{display:block;position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.065;background:url("'+logo+'") center center/250px auto no-repeat}.photo{print-color-adjust:exact;-webkit-print-color-adjust:exact}}@media(max-width:650px){.sheet{margin:0}.cover{padding:28px 22px}.cover h1{font-size:30px}.project{grid-template-columns:1fr;padding:22px;gap:14px}.end{padding:22px}}</style></head><body><div class="toolbar"><button onclick="window.print()">Download / Save as PDF</button></div><div class="watermark"></div><main class="sheet"><header class="cover"><img class="logo" src="'+logo+'" alt="ZION Modern Interiors"><div class="eyebrow">MODERN LIVING · TIMELESS STYLE</div><h1>'+escapeHtml(title)+'</h1><p>Explore completed interior work and design references from ZION Modern Interiors. Each project includes a photograph, category and finish description.</p><div class="meta">'+products.length+' PORTFOLIO ITEMS · COIMBATORE · TAMIL NADU · PUDUCHERRY</div></header>'+cards+'<footer class="end"><b>ZION Modern Interiors</b><br>Modern Living · Timeless Style<br>For enquiries, visit zion-modern-interior.com or contact our team through the website enquiry form.<p>Portfolio photographs and descriptions are provided as design references. Confirm measurements, materials and final specifications with ZION before project approval.</p></footer></main><script>const waitImage=src=>new Promise(resolve=>{const i=new Image();i.onload=resolve;i.onerror=resolve;i.src=src});Promise.all([waitImage('+JSON.stringify(logo)+'),waitImage('+JSON.stringify(atlasUrl||'')+')]).then(()=>setTimeout(()=>window.print(),700));</script></body></html>';
+  win.document.open();win.document.write(html);win.document.close();
+}
+export default function GalleryPageV2(){
+  const{categorySlug,projectId}=useParams();
+  const navigate=useNavigate();
+  const[items,setItems]=useState([]);
+  const[atlasUrl,setAtlasUrl]=useState('');
+  const[loading,setLoading]=useState(true);
+  useEffect(()=>{let alive=true;Promise.all([loadGalleryItems(),fetch(API+'/site-content').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([all,content])=>{if(alive){setItems(all);setAtlasUrl(content.galleryAtlasUrl||'')}}).catch(()=>{}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false}},[]);
+  const categories=useMemo(()=>{const names=[...new Set(items.map(x=>x.category))];return names.map(name=>({name,slug:slugify(name),items:items.filter(x=>x.category===name)}))},[items]);
+  const category=categories.find(x=>x.slug===categorySlug);
+  const project=items.find(x=>x.id===projectId);
+  const projectIndex=items.findIndex(x=>x.id===projectId);
+  if(loading)return <section className="section gallery-v2-loading"><span className="eyebrow">ZION PORTFOLIO</span><h1>Preparing the gallery…</h1><p>Loading all 103 portfolio entries.</p></section>;
+  const missingAsset=!atlasUrl;
+  const assetNotice=missingAsset?<div className="gallery-asset-notice"><b>Portfolio photos are prepared.</b> To display the photographs, upload the supplied <code>zion_portfolio_atlas.webp</code> once in Admin → Website Manager → Portfolio gallery images.</div>:null;
+  if(projectId){
+    if(!category||!project)return <section className="section"><h1>Project not found</h1><Link to="/gallery">Back to gallery</Link></section>;
+    const previous=category.items[category.items.findIndex(x=>x.id===projectId)-1];
+    const next=category.items[category.items.findIndex(x=>x.id===projectId)+1];
+    return <><section className="gallery-detail-hero"><div className="gallery-breadcrumb"><Link to="/gallery">Gallery</Link><span>/</span><Link to={'/gallery/'+category.slug}>{category.name}</Link></div><button className="gallery-back-link" onClick={()=>navigate('/gallery/'+category.slug)}><ArrowLeft size={16}/> Back to {category.name}</button><div className="gallery-detail-layout"><AtlasImage item={project} atlasUrl={atlasUrl} className="gallery-detail-photo"/><div className="gallery-detail-copy"><span className="eyebrow">{project.id} · {project.category}</span><h1>{project.name}</h1><p>{project.description}</p><div className="gallery-finish"><small>FINISH / MATERIAL THEME</small><b>{project.finish||'As shown in photograph'}</b></div><button className="gallery-download-btn" onClick={()=>downloadGalleryBrochure([project],atlasUrl,project.name+' | ZION Project Brochure')}><Download size={17}/> Download Project Brochure</button></div></div>{assetNotice}</section><section className="gallery-project-navigation"><div>{previous?<Link to={'/gallery/'+category.slug+'/'+previous.id}><ArrowLeft size={16}/><span><small>PREVIOUS PROJECT</small><b>{previous.name}</b></span></Link>:<span/>}</div><div>{next?<Link to={'/gallery/'+category.slug+'/'+next.id}><span><small>NEXT PROJECT</small><b>{next.name}</b></span><ArrowRight size={16}/></Link>:<Link to={'/gallery/'+category.slug}>Back to category <ArrowRight size={16}/></Link>}</div></section></>;
+  }
+  if(categorySlug){
+    if(!category)return <section className="section"><h1>Category not found</h1><Link to="/gallery">Back to gallery</Link></section>;
+    return <><section className="page-hero gallery-v2-hero"><div className="gallery-breadcrumb"><Link to="/gallery">Gallery</Link><span>/</span><span>{category.name}</span></div><span className="eyebrow">ZION INTERIOR COLLECTION</span><h1>{category.name}</h1><p>{descriptions[category.name]}</p><div className="gallery-hero-actions"><span className="gallery-count-pill">{category.items.length} PROJECTS</span><button className="gallery-download-btn" onClick={()=>downloadGalleryBrochure(category.items,atlasUrl,category.name+' | ZION Portfolio')}><Download size={17}/> Download Category Brochure</button></div></section><section className="section gallery-v2-section">{assetNotice}<div className="gallery-v2-heading"><div><span className="eyebrow">BROWSE PROJECTS</span><h2>Explore the <em>collection.</em></h2></div><Link to="/gallery" className="gallery-back-link"><ArrowLeft size={16}/> All categories</Link></div><div className="gallery-project-grid">{category.items.map(item=><Link className="gallery-project-card" key={item.id} to={'/gallery/'+category.slug+'/'+item.id}><AtlasImage item={item} atlasUrl={atlasUrl}/><div className="gallery-project-card-copy"><small>{item.id} · {item.finish}</small><h3>{item.name}</h3><p>{item.description}</p><span>View images & details <ArrowUpRight size={15}/></span></div></Link>)}</div></section></>;
+  }
+  return <><section className="page-hero gallery-v2-hero"><span className="eyebrow">THE ZION GALLERY · 103 PORTFOLIO ITEMS</span><h1>Interior work, <em>thoughtfully organised.</em></h1><p>Browse the ZION portfolio by category. Open any collection to explore project photographs, finish themes and descriptions, then download a branded brochure to keep or share.</p><div className="gallery-hero-actions"><span className="gallery-count-pill">{items.length} PORTFOLIO ITEMS</span><button className="gallery-download-btn" onClick={()=>downloadGalleryBrochure(items,atlasUrl,'ZION Modern Interiors | Complete Portfolio')}><Download size={17}/> Download Full Portfolio</button></div></section><section className="section gallery-v2-section">{assetNotice}<div className="gallery-v2-heading"><div><span className="eyebrow">EXPLORE BY CATEGORY</span><h2>Find your <em>inspiration.</em></h2><p>Choose a category to see its complete collection of interior work.</p></div></div><div className="gallery-category-grid">{categories.map(cat=>{const first=cat.items[0];return <Link className="gallery-category-card" key={cat.slug} to={'/gallery/'+cat.slug}><AtlasImage item={first} atlasUrl={atlasUrl} className="gallery-category-photo"/><div className="gallery-category-copy"><span>{cat.items.length} {cat.items.length===1?'PROJECT':'PROJECTS'}</span><h3>{cat.name}</h3><p>{descriptions[cat.name]}</p><b>Explore category <ArrowUpRight size={16}/></b></div></Link>})}</div></section></>;
+}
