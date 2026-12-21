@@ -502,3 +502,14 @@ body::after{
 @media(prefers-reduced-motion:reduce){
  body::before,body::after{animation:none!important;opacity:.12}
 }
+
+
+/* Slightly larger Santa hat, still aligned over the house icon. */
+.site-header .christmas-hat,.footer .christmas-hat,.admin-side .christmas-hat{
+ width:30px!important;height:23px!important;left:-1px!important;top:-10px!important;
+}
+@media(max-width:650px){
+ .site-header .christmas-hat,.footer .christmas-hat,.admin-side .christmas-hat{
+  width:26px!important;height:20px!important;left:-1px!important;top:-9px!important;
+ }
+}
