@@ -35,7 +35,9 @@ export default async function handler(req, res) {
     }
     if (req.method === 'PUT') {
       if (!(await adminAuthorized(req))) return json(res, 401, { message: 'Admin authentication required.' });
-      const content = req.body && typeof req.body === 'object' ? req.body : {};
+      const patch = req.body && typeof req.body === 'object' ? req.body : {};
+      const existing = await dbRequest('site_content', { query: 'content_key=eq.main&select=content&limit=1' });
+      const content = { ...(existing?.[0]?.content || {}), ...patch };
       const rows = await dbRequest('site_content', {
         method: 'POST',
         query: 'on_conflict=content_key',
