@@ -513,3 +513,25 @@ body::after{
   width:26px!important;height:20px!important;left:-1px!important;top:-9px!important;
  }
 }
+
+
+/* Footer opening hours: clear, readable two-line schedule. */
+.footer .footer-hours{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;line-height:1.55!important;font-size:11px!important;color:#d7e7f6!important}
+.footer .footer-hours span{color:inherit!important}
+
+/* Product detail consultation CTA: readable in both themes, including dark mode. */
+.detail-cta .primary-btn.light{
+ background:linear-gradient(110deg,#0878c9 0%,#08a8d8 100%)!important;
+ color:#fff!important;border:1px solid #54c8f0!important;
+ box-shadow:0 8px 22px rgba(0,100,170,.25)!important;
+}
+.detail-cta .primary-btn.light :is(svg,span){color:#fff!important}
+.detail-cta .primary-btn.light:hover{
+ background:linear-gradient(110deg,#0563a9 0%,#0789bc 100%)!important;
+ color:#fff!important;transform:translateY(-1px);
+}
+body.dark-mode .detail-cta .primary-btn.light{
+ background:linear-gradient(110deg,#0878c9 0%,#08a8d8 100%)!important;
+ color:#fff!important;border:1px solid #54c8f0!important;
+}
+body.dark-mode .detail-cta .primary-btn.light :is(svg,span){color:#fff!important}
