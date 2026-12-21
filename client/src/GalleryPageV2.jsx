@@ -45,7 +45,7 @@ export default function GalleryPageV2(){
   const[items,setItems]=useState([]);
   const[atlasUrl,setAtlasUrl]=useState('');
   const[loading,setLoading]=useState(true);
-  useEffect(()=>{let alive=true;Promise.all([loadGalleryItems(),fetch(API+'/site-content').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([all,content])=>{if(alive){setItems(Array.isArray(content.galleryItems)&&content.galleryItems.length?content.galleryItems:all);setAtlasUrl(content.galleryAtlasUrl||'')}}).catch(()=>{}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false}},[]);
+  useEffect(()=>{let alive=true;Promise.all([loadGalleryItems(),fetch(API+'/site-content').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([all,content])=>{if(alive){setItems(Array.isArray(content.galleryItems)?content.galleryItems:all);setAtlasUrl(content.galleryAtlasUrl||'')}}).catch(()=>{}).finally(()=>{if(alive)setLoading(false)});return()=>{alive=false}},[]);
   const categories=useMemo(()=>{const names=[...new Set(items.map(x=>x.category))];return names.map(name=>({name,slug:slugify(name),items:items.filter(x=>x.category===name)}))},[items]);
   const category=categories.find(x=>x.slug===categorySlug);
   const project=items.find(x=>x.id===projectId);
